@@ -34,8 +34,8 @@ remove-padding b64encoded/string -> string:
     ```
 */
 add-padding b64encoded/string -> string:
-  str-size := b64encoded.size
-  pad-size := str-size % 4
+  // The size of the encoded string must be a multiple of 4.
+  pad-size := (4 - b64encoded.size % 4) % 4
   padding := "=" * pad-size
   return b64encoded + padding
 
